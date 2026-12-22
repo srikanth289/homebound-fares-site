@@ -27,6 +27,7 @@ It builds 150 route pages, a home page and four information pages, with no depen
    ```
    The site is written to `dist/`. Open `dist/index.html` through a local server (`npx serve dist`) to check it.
 4. **Deploy**: push this folder to a GitHub repository and connect it to your host.
+   - GitHub Pages: in repository Settings > Pages, set Source to "GitHub Actions". `.github/workflows/deploy-pages.yml` then publishes on every push to `main` and after each price refresh, and sets the site address itself.
    - Vercel or Cloudflare Pages: build command `node scripts/build.mjs`, output directory `dist`, no framework preset.
 5. **Turn on the daily refresh**: add `TRAVELPAYOUTS_TOKEN` as a repository secret in GitHub. The workflow in `.github/workflows/refresh-prices.yml` then updates prices each morning and your host rebuilds.
 6. **Submit `https://yourdomain/sitemap.xml`** in Google Search Console.

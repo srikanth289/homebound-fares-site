@@ -10,6 +10,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const cfg = read('site.config.json');
+// SITE_URL (set by the GitHub Pages workflow) overrides the configured domain. If the address
+// has a path, such as https://name.github.io/repo, internal links are prefixed with it.
+cfg.domain = (process.env.SITE_URL || cfg.domain).replace(/\/+$/, '');
+const basePath = new URL(cfg.domain).pathname.replace(/\/+$/, '');
 const { origins, destinations, countries } = read('data/airports.json');
 let prices = {};
 try { prices = read('data/prices.json'); } catch { /* no prices yet */ }
@@ -57,7 +61,7 @@ function freshOffers(o, d) {
 function write(urlPath, html) {
   const file = path.join(dist, urlPath, urlPath.endsWith('/') ? 'index.html' : '');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+  fs.writeFileSync(file, html.replaceAll('href="/', `href="${basePath}/`));
 }
 
 // ---------- layout ----------
