@@ -1,0 +1,48 @@
+{
+  "origins": [
+    { "code": "MEL", "city": "Melbourne" },
+    { "code": "SYD", "city": "Sydney" },
+    { "code": "BNE", "city": "Brisbane" },
+    { "code": "PER", "city": "Perth" },
+    { "code": "ADL", "city": "Adelaide" }
+  ],
+  "destinations": [
+    { "code": "DEL", "city": "Delhi", "country": "IN" },
+    { "code": "BOM", "city": "Mumbai", "country": "IN" },
+    { "code": "BLR", "city": "Bengaluru", "country": "IN" },
+    { "code": "HYD", "city": "Hyderabad", "country": "IN" },
+    { "code": "MAA", "city": "Chennai", "country": "IN" },
+    { "code": "COK", "city": "Kochi", "country": "IN" },
+    { "code": "AMD", "city": "Ahmedabad", "country": "IN" },
+    { "code": "CCU", "city": "Kolkata", "country": "IN" },
+    { "code": "ATQ", "city": "Amritsar", "country": "IN" },
+    { "code": "CMB", "city": "Colombo", "country": "LK" },
+    { "code": "KTM", "city": "Kathmandu", "country": "NP" },
+    { "code": "DAC", "city": "Dhaka", "country": "BD" },
+    { "code": "LHE", "city": "Lahore", "country": "PK" },
+    { "code": "ISB", "city": "Islamabad", "country": "PK" },
+    { "code": "KHI", "city": "Karachi", "country": "PK" }
+  ],
+  "countries": {
+    "IN": {
+      "name": "India",
+      "peak": "Fares are usually highest for travel in December and January, and around Diwali in October or November."
+    },
+    "LK": {
+      "name": "Sri Lanka",
+      "peak": "Fares are usually highest for travel in December and January, and around Sinhala and Tamil New Year in April."
+    },
+    "NP": {
+      "name": "Nepal",
+      "peak": "Fares are usually highest for travel in December and January, and around Dashain and Tihar between late September and November."
+    },
+    "BD": {
+      "name": "Bangladesh",
+      "peak": "Fares are usually highest for travel in December and January, and around Eid al-Fitr and Eid al-Adha, whose dates move each year."
+    },
+    "PK": {
+      "name": "Pakistan",
+      "peak": "Fares are usually highest for travel in December and January, and around Eid al-Fitr and Eid al-Adha, whose dates move each year."
+    }
+  }
+}

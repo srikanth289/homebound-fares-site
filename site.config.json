@@ -1,0 +1,13 @@
+{
+  "siteName": "Homebound Fares",
+  "tagline": "Fares between Australia and South Asia, compared for people flying home",
+  "domain": "https://example.com",
+  "currency": "AUD",
+  "marker": "YOUR_MARKER",
+  "affiliateLinkTemplate": "https://www.aviasales.com/search/{origin}{depart_ddmm}{destination}{return_ddmm}1?marker={marker}",
+  "alertFormAction": "",
+  "analyticsSnippet": "",
+  "operatorName": "",
+  "abn": "",
+  "contactEmail": ""
+}

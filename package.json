@@ -1,0 +1,11 @@
+{
+  "name": "homebound-fares",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prices": "node scripts/fetch-prices.mjs",
+    "coverage": "node scripts/fetch-prices.mjs --sample"
+  },
+  "engines": { "node": ">=18" }
+}
