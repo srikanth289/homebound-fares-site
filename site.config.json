@@ -4,7 +4,7 @@
   "headline": "What does it cost to fly home?",
   "domain": "https://example.com",
   "currency": "AUD",
-  "marker": "YOUR_MARKER",
+  "marker": "827185",
   "affiliateLinkTemplate": "https://www.aviasales.com/search/{origin}{depart_ddmm}{destination}{return_ddmm}1?marker={marker}",
   "alertFormAction": "",
   "analyticsSnippet": "",
