@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { siteData } from '../scripts/lib/data.mjs';
-import { configure, bookingLink, passengerCode, matches, daysBetween, addDays, dateRange } from '../assets/js/shared.js';
+import { configure, bookingLink, secondLink, passengerCode, matches, daysBetween, addDays, dateRange } from '../assets/js/shared.js';
 
 const search = (q) => decodeURIComponent(new URL(bookingLink(q)).searchParams.get('u')).split('/search/')[1];
 const fare = { from: 'MEL', to: 'DEL', price: 1045, airline: 'UL', depart: '2027-02-15', ret: '2027-03-07', stops: 1 };
@@ -12,6 +12,12 @@ test('booking links carry dates, passengers and the partner ID', () => {
   assert.equal(search({ ...q, ret: '' }), 'MEL1502DEL1');
   assert.equal(search({ ...q, adults: '2', children: '1', infants: '1', cabin: 'business' }), 'MEL1502DEL0703c211');
   assert.equal(new URL(bookingLink(q)).searchParams.get('marker'), siteData.template.match(/marker=([^&]+)/)[1]);
+});
+test('second search carries route, dates and partner ID', () => {
+  const u = (q) => new URL(new URL(secondLink(q)).searchParams.get('u')).searchParams.toString();
+  assert.equal(u({ from: 'MEL', to: 'DEL', depart: '2027-02-15', ret: '2027-03-07' }), 'from=MEL&to=DEL&departure=2027-02-15&return=2027-03-07&currency=AUD&lang=en');
+  assert.equal(u({ from: 'MEL', to: 'DEL', depart: '2027-02-15', ret: '', adults: '2', infants: '1' }), 'from=MEL&to=DEL&departure=2027-02-15&currency=AUD&lang=en&adults=2&infants=1');
+  assert.match(secondLink({ from: 'MEL', to: 'DEL', depart: '2027-02-15' }), /marker=\d+&/);
 });
 test('infants without children keep the child position', () => assert.equal(passengerCode({ adults: 2, infants: 1 }), '201'));
 test('dates', () => {

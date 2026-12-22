@@ -33,6 +33,13 @@ export function bookingLink({ from, to, depart, ret, ...people }) {
   const values = { origin: from, destination: to, depart_ddmm: ddmm(depart), return_ddmm: ddmm(ret), depart_date: depart, return_date: ret || '', passengers: passengerCode(people) };
   return site.template.replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all);
 }
+// The second flight search. Empty and usual values are left out, which is how it reads a one-way trip.
+export function secondLink({ from, to, depart, ret, adults = 1, children = 0, infants = 0 }) {
+  const values = { origin: from, destination: to, depart_date: depart, return_date: ret, currency: site.currency, adults: Number(adults) > 1 ? adults : '', children: Number(children) || '', infants: Number(infants) || '' };
+  const url = new URL(site.second.search.replace(/\{(\w+)\}/g, (all, key) => values[key] || ''));
+  for (const [key, value] of [...url.searchParams]) if (!value) url.searchParams.delete(key);
+  return site.second.redirect + encodeURIComponent(url);
+}
 export function peopleText({ adults = 1, children = 0, infants = 0, cabin = 'economy' } = {}) {
   const some = (n, one, many) => (Number(n) ? `${n} ${Number(n) === 1 ? one : many}` : '');
   return [some(adults, 'adult', 'adults'), some(children, 'child', 'children'), some(infants, 'infant', 'infants'), cabin].filter(Boolean).join(', ');

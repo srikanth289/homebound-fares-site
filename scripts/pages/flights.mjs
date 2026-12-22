@@ -1,7 +1,7 @@
-import { cfg, origins, destinations, countries, best, allFares, pairsOut, now } from '../lib/data.mjs';
+import { cfg, origins, destinations, countries, best, allFares, pairsOut, now, today } from '../lib/data.mjs';
 import { layout } from '../lib/layout.mjs';
 import { searchForm } from '../components/search-form.mjs';
-import { buy } from '../components/extras.mjs';
+import { buy, second, secondNote } from '../components/extras.mjs';
 import { esc, money, shortMonth, routePath, fareCard, airlineName } from '../../assets/js/shared.js';
 
 const select = (name, label, options) => `<label>${label}<select name="${name}">${options.map(([v, t, sel]) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
@@ -58,7 +58,7 @@ export const flightsPage = () => layout({
   body: `<div class="explorer" data-fares="/fares.json?v=${now.getTime().toString(36)}">
   ${filterPanel()}
   <section class="results" aria-label="Results">
-    <div class="live" hidden><div><h2></h2><p></p></div>${buy('btn', '/flights/', 'Search live prices')}<a class="guide" href="/flights/">Route guide and cheapest months</a></div>
+    <div class="live" hidden><div><h2></h2><p></p></div><div class="actions">${buy('btn main', '/flights/', 'Search live prices')}${second('quiet', { from: 'MEL', to: 'DEL', depart: today })}</div><span class="tip">${secondNote}</span><a class="guide" href="/flights/">Route guide and cheapest months</a></div>
     <div class="bar"><p class="count" aria-live="polite">${allFares.length} recent fares</p><button type="button" class="btn quiet open-filters">Filters<span class="filter-count"></span></button><label>Sort by<select id="sort"><option value="price">Lowest price</option><option value="date">Earliest departure</option><option value="stops">Fewest stops</option></select></label></div>
     <div class="chips"></div>
     <p class="note oneway-note" hidden>These recent fares are return trips. Search live prices for one-way fares.</p>

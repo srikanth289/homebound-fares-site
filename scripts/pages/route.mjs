@@ -2,7 +2,7 @@ import { cfg, origins, destinations, freshFares, best, today } from '../lib/data
 import { layout } from '../lib/layout.mjs';
 import { map, arc, dot } from '../lib/map.mjs';
 import { searchForm } from '../components/search-form.mjs';
-import { buy, secondSearch, extras } from '../components/extras.mjs';
+import { buy, second, extras } from '../components/extras.mjs';
 import { esc, money, longDate, dateRange, shortMonth, airlineName, bookingLink, routePath, fareCard, addDays } from '../../assets/js/shared.js';
 
 function alertForm(label) {
@@ -77,12 +77,12 @@ export function routePage(from, to, country, toAustralia) {
       <p class="quote-label">Lowest ${top.ret ? 'return' : 'one-way'} fare seen recently</p>
       <p class="big-price">${money(top.price)}</p>
       <p>${dateRange(top.depart, top.ret)}${top.airline ? `, ${esc(airlineName(top.airline))}` : ''}</p>
-      ${buy('btn', link, 'Check live price')}
+      <p class="actions">${buy('btn', link, 'Check live price')}${second('ghost', { ...route, depart, ret })}</p>
       <p class="fine">Seen in searches up to ${longDate(data.fetchedAt)}. Not a live quote.</p>
     </div>` : '<div class="quote"><p>We do not have recent fares for this route yet. Search live prices for your dates below.</p></div>'}
   </div>
   ${map(`Map of the route from ${from.city} to ${to.city}`, `<path class="arc on" d="${arc(from, to)}"/>${dot(from, true)}${dot(to, true)}`)}
-  <div class="own-dates"><h2>Search your own dates</h2>${searchForm({ route, depart, ret })}${secondSearch}</div>
+  <div class="own-dates"><h2>Search your own dates</h2>${searchForm({ route, depart, ret })}</div>
 </div>`,
     body: `${data ? monthChart(data.fares) + fareSection(from, to, data.fares) : ''}
 <section>

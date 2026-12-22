@@ -28,6 +28,7 @@ export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/
 export const siteData = {
   currency: cfg.currency,
   template: cfg.affiliateLinkTemplate.replaceAll('{marker}', encodeURIComponent(cfg.marker)),
+  second: partners.flights && { ...partners.flights, redirect: partners.flights.redirect.replaceAll('{marker}', encodeURIComponent(cfg.marker)) },
   cities: [
     ...origins.map((c) => [c.code, c.city, slug(c.city), 'au', 'AU']),
     ...destinations.map((c) => [c.code, c.city, slug(c.city), 'sa', c.country]),

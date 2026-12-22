@@ -1,15 +1,20 @@
 // Route pages: live search for the visitor's own dates, and filters on the fare list.
 import { setupSearch } from './search-form.js';
-import { bookingLink, sorters } from './shared.js';
+import { bookingLink, secondLink, sorters } from './shared.js';
 
 const form = document.querySelector('.search');
-const link = form.querySelector('a.btn');
+const link = form.querySelector('.fields a.btn');
+const other = form.querySelector('.second');
+const links = [[link, bookingLink], [other, secondLink]].filter(([a]) => a);
 const hint = form.querySelector('.hint');
 const update = (s) => {
   const missing = !s.depart ? 'depart' : s.trip === 'return' && !s.ret ? 'return' : '';
-  link.dataset.missing = missing;
   hint.hidden = true;
-  if (missing) link.removeAttribute('href'); else link.href = bookingLink(s);
+  for (const [a, build] of links) {
+    a.dataset.missing = missing;
+    if (missing) a.removeAttribute('href'); else a.href = build(s);
+    a.tabIndex = 0;
+  }
 };
 const search = setupSearch(form, update);
 const ask = (e) => {
@@ -20,8 +25,10 @@ const ask = (e) => {
   hint.hidden = false;
   form.elements[missing].focus();
 };
-link.addEventListener('click', ask);
-link.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(e); });
+for (const [a] of links) {
+  a.addEventListener('click', ask);
+  a.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(e); });
+}
 form.addEventListener('submit', (e) => { e.preventDefault(); link.click(); });
 addEventListener('pageshow', () => { search.sync(); update(search.read()); });
 

@@ -1,6 +1,6 @@
 // Flights page: search box + filters + fare list. The page address always describes what is shown.
 import { setupSearch, searchParams, base } from './search-form.js';
-import { configure, matches, sorters, fareCard, bookingLink, city, dateRange, peopleText, routePath, money, airlineName, shortMonth, addDays } from './shared.js';
+import { configure, matches, sorters, fareCard, bookingLink, secondLink, city, dateRange, peopleText, routePath, money, airlineName, shortMonth, addDays } from './shared.js';
 
 const PAGE = 20;
 const $ = (s) => document.querySelector(s);
@@ -64,9 +64,12 @@ function livePanel(s) {
   const ready = s.depart && (s.ret || s.trip === 'oneway');
   box.querySelector('h2').textContent = route;
   box.querySelector('p').textContent = ready ? `${dateRange(s.depart, s.ret)}. ${peopleText(s)}.` : `Add ${s.depart ? 'a return date' : 'your dates'} to search live prices for this route.`;
-  const link = box.querySelector('.btn');
-  link.hidden = !ready;
-  if (ready) link.href = bookingLink(s);
+  const other = box.querySelector('.second');
+  box.querySelector('.actions').hidden = box.querySelector('.tip').hidden = !ready;
+  if (ready) {
+    box.querySelector('.main').href = bookingLink(s);
+    if (other) other.href = secondLink(s);
+  }
   box.querySelector('.guide').href = base + routePath(s.from, s.to);
 }
 

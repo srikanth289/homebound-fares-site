@@ -1,6 +1,7 @@
 .live { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; margin-bottom: 28px; padding: 20px 24px; background: var(--mist); border-radius: 10px; }
 .live h2 { margin: 0; font-size: 1.35rem; }
 .live p { margin: 4px 0 0; color: var(--muted); }
+.live .tip { grid-column: 1 / -1; font-size: 0.92rem; color: var(--muted); }
 .live .guide { grid-column: 1 / -1; justify-self: start; padding: 4px 0; font-weight: 600; }
 .filter-count:not(:empty) { margin-left: 0.3em; }
 .bar { display: flex; align-items: center; gap: 12px; }
@@ -27,6 +28,7 @@
 .fare-tools label { flex: 0 1 180px; }
 @media (max-width: 700px) {
   .live { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .live .btn, .also .btn, .quote .actions .btn { flex: 1 1 100%; }
   .bar { flex-wrap: wrap; }
   .bar .count { width: 100%; }
   .bar .open-filters, .bar label { flex: 1; }

@@ -1,6 +1,7 @@
 // The search box. Without a route it goes to the flights page; with one it opens the live search directly.
 import { origins, destinations, today } from '../lib/data.mjs';
 import { esc, addDays, bookingLink, peopleText } from '../../assets/js/shared.js';
+import { second, secondNote } from './extras.mjs';
 
 const options = (list, sel) => list.map((c) => `<option value="${c.code}"${c.code === sel ? ' selected' : ''}>${esc(c.city)}</option>`).join('');
 const cities = (id, label, sel) => `<label class="f-${id}">${label}<select name="${id}"><option value="">Any city</option><optgroup label="Australia" data-side="au">${options(origins, sel)}</optgroup><optgroup label="South Asia" data-side="sa">${options(destinations, sel)}</optgroup></select></label>`;
@@ -19,6 +20,7 @@ export function searchForm({ from, to, route, depart, ret } = {}) {
     <div class="f-people"><span class="label" aria-hidden="true">Travellers</span><details class="people"><summary aria-label="Travellers and cabin"><span>${peopleText()}</span></summary><div class="sheet">${number('adults', 'Adults', 1, 9)}${number('children', 'Children (2 to 11)', 0, 8)}${number('infants', 'Infants (under 2)', 0, 9)}<label>Cabin<select name="cabin"><option value="economy">Economy</option><option value="business">Business</option></select></label></div></details></div>
     ${route ? `<a class="btn" rel="sponsored nofollow noopener" target="_blank" href="${esc(bookingLink({ ...route, depart, ret }))}">Search live prices</a>` : '<button class="btn">Search</button>'}
   </div>
+  ${route ? `<div class="also">${second('quiet', { ...route, depart, ret })}<span>${secondNote}</span></div>` : ''}
   <p class="hint" role="alert" hidden></p>
 </form>`;
 }

@@ -47,7 +47,7 @@ A link without a working marker earns nothing.
 
 ## Partner links
 
-`data/partners.json` holds the other Travelpayouts partners. `flights` is the second flight search on route pages, and `extras` is the "For the rest of your trip" section. Remove an entry to hide it.
+`data/partners.json` holds the other Travelpayouts partners. `flights` is the second flight search: `search` is its address with placeholders, and `redirect` is the Travelpayouts tracking address it is added to, and `extras` is the "For the rest of your trip" section. Remove an entry to hide it.
 
 ## What to check yourself
 

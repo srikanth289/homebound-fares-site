@@ -1,5 +1,9 @@
 {
-  "flights": { "name": "Kiwi.com", "url": "https://kiwi.tp.st/u6fpUO63" },
+  "flights": {
+    "name": "Kiwi.com",
+    "redirect": "https://tp.media/r?marker={marker}&trs=622212&p=3791&campaign_id=111&u=",
+    "search": "https://www.kiwi.com/deep?from={origin}&to={destination}&departure={depart_date}&return={return_date}&currency={currency}&lang=en&adults={adults}&children={children}&infants={infants}"
+  },
   "extras": [
     { "name": "GigSky", "title": "Travel eSIM", "text": "Mobile data without swapping your SIM card. Check that your phone and destination are supported.", "url": "https://gigsky.tp.st/VdNOSXgv" },
     { "name": "GetTransfer", "title": "Airport transfers", "text": "Book a car and driver before you land.", "url": "https://gettransfer.tp.st/ek4GPRh1" },
