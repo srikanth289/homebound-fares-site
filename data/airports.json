@@ -1,27 +1,27 @@
 {
   "origins": [
-    { "code": "MEL", "city": "Melbourne" },
-    { "code": "SYD", "city": "Sydney" },
-    { "code": "BNE", "city": "Brisbane" },
-    { "code": "PER", "city": "Perth" },
-    { "code": "ADL", "city": "Adelaide" }
+    { "code": "MEL", "city": "Melbourne", "lon": 145.0, "lat": -37.8 },
+    { "code": "SYD", "city": "Sydney", "lon": 151.2, "lat": -33.9 },
+    { "code": "BNE", "city": "Brisbane", "lon": 153.0, "lat": -27.5 },
+    { "code": "PER", "city": "Perth", "lon": 115.9, "lat": -31.9 },
+    { "code": "ADL", "city": "Adelaide", "lon": 138.6, "lat": -34.9 }
   ],
   "destinations": [
-    { "code": "DEL", "city": "Delhi", "country": "IN" },
-    { "code": "BOM", "city": "Mumbai", "country": "IN" },
-    { "code": "BLR", "city": "Bengaluru", "country": "IN" },
-    { "code": "HYD", "city": "Hyderabad", "country": "IN" },
-    { "code": "MAA", "city": "Chennai", "country": "IN" },
-    { "code": "COK", "city": "Kochi", "country": "IN" },
-    { "code": "AMD", "city": "Ahmedabad", "country": "IN" },
-    { "code": "CCU", "city": "Kolkata", "country": "IN" },
-    { "code": "ATQ", "city": "Amritsar", "country": "IN" },
-    { "code": "CMB", "city": "Colombo", "country": "LK" },
-    { "code": "KTM", "city": "Kathmandu", "country": "NP" },
-    { "code": "DAC", "city": "Dhaka", "country": "BD" },
-    { "code": "LHE", "city": "Lahore", "country": "PK" },
-    { "code": "ISB", "city": "Islamabad", "country": "PK" },
-    { "code": "KHI", "city": "Karachi", "country": "PK" }
+    { "code": "DEL", "city": "Delhi", "country": "IN", "lon": 77.1, "lat": 28.6 },
+    { "code": "BOM", "city": "Mumbai", "country": "IN", "lon": 72.9, "lat": 19.1 },
+    { "code": "BLR", "city": "Bengaluru", "country": "IN", "lon": 77.6, "lat": 13.0 },
+    { "code": "HYD", "city": "Hyderabad", "country": "IN", "lon": 78.5, "lat": 17.4 },
+    { "code": "MAA", "city": "Chennai", "country": "IN", "lon": 80.3, "lat": 13.1 },
+    { "code": "COK", "city": "Kochi", "country": "IN", "lon": 76.3, "lat": 10.0 },
+    { "code": "AMD", "city": "Ahmedabad", "country": "IN", "lon": 72.6, "lat": 23.0 },
+    { "code": "CCU", "city": "Kolkata", "country": "IN", "lon": 88.4, "lat": 22.6 },
+    { "code": "ATQ", "city": "Amritsar", "country": "IN", "lon": 74.9, "lat": 31.6 },
+    { "code": "CMB", "city": "Colombo", "country": "LK", "lon": 79.9, "lat": 7.0 },
+    { "code": "KTM", "city": "Kathmandu", "country": "NP", "lon": 85.3, "lat": 27.7 },
+    { "code": "DAC", "city": "Dhaka", "country": "BD", "lon": 90.4, "lat": 23.8 },
+    { "code": "LHE", "city": "Lahore", "country": "PK", "lon": 74.3, "lat": 31.5 },
+    { "code": "ISB", "city": "Islamabad", "country": "PK", "lon": 73.0, "lat": 33.6 },
+    { "code": "KHI", "city": "Karachi", "country": "PK", "lon": 67.0, "lat": 24.9 }
   ],
   "countries": {
     "IN": {

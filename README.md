@@ -9,6 +9,7 @@ It builds 150 route pages, a home page and four information pages, with no depen
 
 1. **Edit `site.config.json`**
    - `siteName`, `tagline`: your brand.
+   - `headline`: the large heading on the home page.
    - `domain`: your live address, for example `https://yourname.com` (no trailing slash).
    - `marker`: your Travelpayouts affiliate marker.
    - `affiliateLinkTemplate`: see "Affiliate links" below. Verify this before launch.
@@ -58,4 +59,8 @@ A link without a working marker earns nothing.
 
 ## Adding routes
 
-Add cities to `origins` or `destinations` in `data/airports.json` and rebuild. A new destination country needs an entry under `countries`.
+Add cities to `origins` or `destinations` in `data/airports.json`, with `lon` and `lat` for the map, and rebuild. Airline names come from `data/airlines.json`; a code that is not listed there is shown as is. A new destination country needs an entry under `countries`.
+
+## Design files
+
+`assets/` is copied to the site as is: `style.css`, `site.js` (home page search), `map.svg` (coastlines from Natural Earth, public domain) and the Schibsted Grotesk font (SIL Open Font License).

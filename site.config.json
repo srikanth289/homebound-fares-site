@@ -1,6 +1,7 @@
 {
   "siteName": "Homebound Fares",
   "tagline": "Fares between Australia and South Asia, compared for people flying home",
+  "headline": "What does it cost to fly home?",
   "domain": "https://example.com",
   "currency": "AUD",
   "marker": "YOUR_MARKER",

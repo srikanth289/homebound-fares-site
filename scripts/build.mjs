@@ -15,6 +15,7 @@ const cfg = read('site.config.json');
 cfg.domain = (process.env.SITE_URL || cfg.domain).replace(/\/+$/, '');
 const basePath = new URL(cfg.domain).pathname.replace(/\/+$/, '');
 const { origins, destinations, countries } = read('data/airports.json');
+const airlines = read('data/airlines.json');
 let prices = {};
 try { prices = read('data/prices.json'); } catch { /* no prices yet */ }
 
@@ -22,6 +23,7 @@ const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 
 const now = new Date();
+const assetVersion = now.getTime().toString(36); // stops browsers mixing new pages with old styles
 const MAX_AGE_DAYS = 7; // cached fares older than this are not shown
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -61,14 +63,34 @@ function freshOffers(o, d) {
 function write(urlPath, html) {
   const file = path.join(dist, urlPath, urlPath.endsWith('/') ? 'index.html' : '');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html.replaceAll('href="/', `href="${basePath}/`));
+  fs.writeFileSync(file, html.replace(/\b(href|action|src|data-base)="\//g, `$1="${basePath}/`));
+}
+
+// ---------- map ----------
+// assets/map.svg covers longitude 60 to 160 and latitude 38 to -46, at 10 units per degree.
+const xy = (c) => [Math.round((c.lon - 60) * 10), Math.round((38 - c.lat) * 10)];
+const LABEL_LEFT = new Set(['SYD', 'BNE', 'ADL', 'DEL', 'BOM', 'CMB', 'COK', 'AMD', 'ATQ']);
+const HOME_LABELS = new Set(['MEL', 'SYD', 'BNE', 'PER', 'ADL', 'DEL', 'BOM', 'CMB', 'KTM', 'DAC']);
+const LAND = '<image href="/map.svg" width="1000" height="840"/>';
+
+function arc(a, b) {
+  const [x1, y1] = xy(a), [x2, y2] = xy(b);
+  const cx = (x1 + x2) / 2 + (y2 - y1) * 0.2, cy = (y1 + y2) / 2 - (x2 - x1) * 0.2;
+  return `M${x1} ${y1}Q${Math.round(cx)} ${Math.round(cy)} ${x2} ${y2}`;
+}
+function dot(c, label) {
+  const [x, y] = xy(c);
+  const left = LABEL_LEFT.has(c.code);
+  return `<g data-city="${c.code}"><circle cx="${x}" cy="${y}" r="6"/>${label ? `<text x="${x + (left ? -14 : 14)}" y="${y + (c.code === 'MEL' ? 24 : 8)}"${left ? ' text-anchor="end"' : ''}>${esc(c.city)}</text>` : ''}</g>`;
 }
 
 // ---------- layout ----------
 const DISCLOSURE = `${esc(cfg.siteName)} may earn a commission when you book through links on this site, at no extra cost to you.`;
 
-function layout({ title, description, urlPath, body }) {
+// `hero` fills the full-width band under the header; `body` is the main column.
+function layout({ title, description, urlPath, hero, body }) {
   const operator = [cfg.operatorName, cfg.abn ? `ABN ${cfg.abn}` : ''].filter(Boolean).join(' · ');
+  const nav = [['/flights/', 'Flights'], ['/about/', 'About'], ['/disclosure/', 'How we earn']];
   return `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -76,28 +98,37 @@ function layout({ title, description, urlPath, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#063f46">
 <link rel="canonical" href="${esc(cfg.domain + urlPath)}">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${assetVersion}">
 ${cfg.analyticsSnippet || ''}
 ${cfg.driveSnippet || ''}
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">${esc(cfg.siteName)}</a>
-    <nav><a href="/#routes">Routes</a><a href="/about/">About</a><a href="/disclosure/">How we earn</a></nav>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band">
+<header class="site-header wrap">
+  <a class="brand" href="/">${esc(cfg.siteName)}</a>
+  <nav>${nav.map(([u, l]) => `<a href="${u}"${u === urlPath ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
 </header>
-<main class="wrap">
+${hero}
+</div>
+<main class="wrap" id="main">
 ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>${DISCLOSURE} Prices shown are indicative fares seen in recent searches and can change before you book. Always check the final price with the seller.</p>
-    <p><a href="/about/">About</a> · <a href="/disclosure/">Affiliate disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
-    <p>&copy; ${now.getFullYear()} ${esc(cfg.siteName)}${operator ? ' · ' + esc(operator) : ''}</p>
+    <div>
+      <p class="brand">${esc(cfg.siteName)}</p>
+      <nav><a href="/flights/">All flights</a><a href="/about/">About</a><a href="/disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+    </div>
+    <div>
+      <p>${DISCLOSURE} Prices shown are indicative fares seen in recent searches and can change before you book. Always check the final price with the seller.</p>
+      <p>&copy; ${now.getFullYear()} ${esc(cfg.siteName)}${operator ? ' · ' + esc(operator) : ''}</p>
+    </div>
   </div>
 </footer>
+<script src="/site.js?v=${assetVersion}" defer></script>
 </body>
 </html>
 `;
@@ -117,92 +148,97 @@ function alertForm(label) {
 </section>`;
 }
 
+const best = (o, d) => freshOffers(o.code, d.code)?.offers[0];
+const shortDate = (iso) => { const [y, m, d] = iso.slice(0, 10).split('-'); return `${Number(d)} ${MONTHS[Number(m) - 1].slice(0, 3)} ${y}`; };
+const shortMonth = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1].slice(0, 3)} ${iso.slice(0, 4)}`;
+const stops = (n) => (n === null ? '' : n === 0 ? 'Nonstop' : n === 1 ? '1 stop' : `${n} stops`);
+const buy = (cls, href, text) => `<a class="${cls}" rel="sponsored nofollow noopener" target="_blank" href="${esc(href)}">${text}</a>`;
+
 function routePage(from, to, country, toAustralia) {
   const urlPath = routePath(from, to);
   const data = freshOffers(from.code, to.code);
   const label = `${from.city} to ${to.city}`;
-  let priceBlock;
+  let quote;
+  let fares = '';
 
   if (data) {
-    const best = data.offers[0];
+    const top = data.offers[0];
     const byMonth = new Map();
     for (const x of data.offers) {
       const key = x.departure_at.slice(0, 7);
       if (!byMonth.has(key) || x.price < byMonth.get(key)) byMonth.set(key, x.price);
     }
-    const months = [...byMonth.entries()].sort().slice(0, 6);
-    const rows = data.offers.slice(0, 8).map((x) => `<tr>
-      <td>${niceDate(x.departure_at)}</td>
-      <td>${x.return_at ? niceDate(x.return_at) : 'One way'}</td>
-      <td>${x.transfers === null ? '' : x.transfers === 0 ? 'Nonstop' : x.transfers === 1 ? '1 stop' : x.transfers + ' stops'}</td>
-      <td>${esc(x.airline)}</td>
-      <td class="num">${money(x.price)}</td>
-      <td><a class="btn small" rel="sponsored nofollow noopener" target="_blank" href="${esc(bookingLink(from.code, to.code, x.departure_at, x.return_at))}">Check live price</a></td>
-    </tr>`).join('\n');
-
-    priceBlock = `<section class="card highlight">
-  <p class="eyebrow">Lowest return fare seen recently</p>
-  <p class="big-price">${money(best.price)}</p>
-  <p>Departing ${niceDate(best.departure_at)}${best.return_at ? ', returning ' + niceDate(best.return_at) : ''}. Seen in searches up to ${niceDate(data.fetched_at)}.</p>
-  <a class="btn" rel="sponsored nofollow noopener" target="_blank" href="${esc(bookingLink(from.code, to.code, best.departure_at, best.return_at))}">Check live price</a>
-</section>
-<section>
+    const months = [...byMonth.entries()].sort().slice(0, 8);
+    const low = Math.min(...months.map((m) => m[1]));
+    const high = Math.max(...months.map((m) => m[1]));
+    quote = `<p class="quote-label">Lowest ${top.return_at ? 'return' : 'one-way'} fare seen recently</p>
+    <p class="big-price">${money(top.price)}</p>
+    <p>${shortDate(top.departure_at)}${top.return_at ? ` to ${shortDate(top.return_at)}` : ''}${top.airline ? `, ${esc(airlines[top.airline] || top.airline)}` : ''}</p>
+    ${buy('btn', bookingLink(from.code, to.code, top.departure_at, top.return_at), 'Check live price')}
+    <p class="fine">Seen in searches up to ${niceDate(data.fetched_at)}. Not a live quote.</p>`;
+    fares = `${months.length > 1 ? `<section>
   <h2>Cheapest fare seen by month of departure</h2>
-  <ul class="months">${months.map(([k, p]) => `<li><span>${MONTHS[Number(k.slice(5, 7)) - 1]} ${k.slice(0, 4)}</span><strong>${money(p)}</strong></li>`).join('')}</ul>
-</section>
+  <ul class="months">${months.map(([k, p]) => `<li${p === low ? ' class="low"' : ''}><span>${shortMonth(k)}</span><i style="width:${Math.round((p / high) * 100)}%"></i><strong>${money(p)}</strong></li>`).join('')}</ul>
+</section>` : ''}
 <section>
   <h2>Recent fares from ${esc(from.city)} to ${esc(to.city)}</h2>
-  <div class="table-scroll"><table>
-    <thead><tr><th>Depart</th><th>Return</th><th>Stops</th><th>Airline</th><th class="num">Fare</th><th></th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table></div>
+  <table class="fares">
+    <thead><tr><th>Dates</th><th>Airline</th><th>Stops</th><th class="num">Fare</th><th><span class="vh">Link</span></th></tr></thead>
+    <tbody>${data.offers.slice(0, 8).map((x) => `<tr>
+      <td class="dates">${shortDate(x.departure_at)}${x.return_at ? ` to ${shortDate(x.return_at)}` : ', one way'}</td>
+      <td class="airline">${esc(airlines[x.airline] || x.airline)}</td>
+      <td class="stops">${stops(x.transfers)}</td>
+      <td class="num price">${money(x.price)}</td>
+      <td class="go">${buy('btn quiet', bookingLink(from.code, to.code, x.departure_at, x.return_at), 'Check live price')}</td>
+    </tr>`).join('\n')}</tbody>
+  </table>
   <p class="note">Indicative fares in ${esc(cfg.currency)} found by other travellers in recent searches. They are not live quotes; the seller's price at checkout is the one that applies.</p>
 </section>`;
   } else {
-    priceBlock = `<section class="card highlight">
-  <p class="eyebrow">${esc(label)}</p>
-  <p>We do not have recent fares for this route yet. Search live prices with our booking partner.</p>
-  <a class="btn" rel="sponsored nofollow noopener" target="_blank" href="${esc(bookingLink(from.code, to.code))}">Search live fares</a>
-</section>`;
+    quote = `<p>We do not have recent fares for this route yet. Search live prices with our booking partner.</p>
+    ${buy('btn', bookingLink(from.code, to.code), 'Search live fares')}`;
   }
 
-  const timing = toAustralia
-    ? `<p>Flights into Australia are usually busiest in December and January, and before the university intakes in February and July. Booking a few months ahead for those dates usually gives more choice of routings.</p>`
-    : `<p>${esc(country.peak)} Booking a few months ahead for those dates usually gives more choice of routings.</p>`;
+  const peak = toAustralia
+    ? 'Flights into Australia are usually busiest in December and January, and before the university intakes in February and July.'
+    : esc(country.peak);
+  const siblings = (toAustralia ? origins : destinations).filter((x) => x.code !== to.code);
+  const [australian, overseas] = toAustralia ? [to, from] : [from, to];
 
-  const australian = toAustralia ? to : from;
-  const overseas = toAustralia ? from : to;
-  const siblings = (toAustralia ? origins : destinations)
-    .filter((x) => x.code !== (toAustralia ? to.code : to.code))
-    .map((x) => (toAustralia ? `<li><a href="${routePath(from, x)}">${esc(from.city)} to ${esc(x.city)}</a></li>` : `<li><a href="${routePath(from, x)}">${esc(from.city)} to ${esc(x.city)}</a></li>`))
-    .join('');
+  const hero = `<div class="wrap hero route-hero">
+  <div>
+    <p class="crumbs"><a href="/">Home</a> / <a href="/flights/">Flights</a> / ${esc(label)}</p>
+    <h1>Cheap flights from ${esc(from.city)} to ${esc(to.city)}</h1>
+    <p class="lead">Recent fares between ${esc(australian.city)}, Australia and ${esc(overseas.city)}, ${esc(country.name)} (${esc(from.code)} to ${esc(to.code)}).</p>
+    <div class="quote">${quote}</div>
+  </div>
+  <svg class="map" viewBox="0 0 1000 840" role="img" aria-label="Map of the route from ${esc(from.city)} to ${esc(to.city)}">${LAND}<path class="arc on" d="${arc(from, to)}"/>${dot(from, true)}${dot(to, true)}</svg>
+</div>`;
 
-  const body = `<p class="crumbs"><a href="/">Home</a> / ${esc(label)}</p>
-<h1>Cheap flights from ${esc(from.city)} to ${esc(to.city)}</h1>
-<p class="lead">Compare recent fares between ${esc(australian.city)}, Australia and ${esc(overseas.city)}, ${esc(country.name)} (${esc(from.code)} to ${esc(to.code)}), and see which months have been cheapest.</p>
-${priceBlock}
+  const body = `${fares}
 <section>
   <h2>When fares are highest</h2>
-  ${timing}
+  <p class="measure">${peak} Booking a few months ahead for those dates usually gives more choice of routings.</p>
 </section>
 ${alertForm(label)}
 <section>
-  <h2>Related routes</h2>
-  <p><a href="${routePath(to, from)}">${esc(to.city)} to ${esc(from.city)}</a></p>
-  <ul class="links">${siblings}</ul>
+  <h2>More flights from ${esc(from.city)}</h2>
+  <ul class="tiles">${siblings.map((x) => { const f = best(from, x); return `<li><a href="${routePath(from, x)}"><span>${esc(from.city)} to ${esc(x.city)}</span>${f ? `<strong>${money(f.price)}</strong>` : ''}</a></li>`; }).join('')}</ul>
+  <p>Flying the other way? <a href="${routePath(to, from)}">${esc(to.city)} to ${esc(from.city)}</a></p>
 </section>`;
 
   write(urlPath, layout({
     title: `Cheap flights ${label} | ${cfg.siteName}`,
     description: `Recent fares and the cheapest months to fly from ${from.city} to ${to.city}. Compare and check live prices.`,
     urlPath,
+    hero,
     body,
   }));
   return urlPath;
 }
 
 // ---------- build everything ----------
-const urls = ['/'];
+const urls = ['/', '/flights/'];
 let pagesWithPrices = 0;
 
 for (const o of origins) {
@@ -216,31 +252,81 @@ for (const o of origins) {
 }
 
 // Home
-const fromPrice = (o, d) => { const f = freshOffers(o.code, d.code); return f ? ` <span class="from">from ${money(f.offers[0].price)}</span>` : ''; };
-const home = `<section class="hero">
-  <h1>${esc(cfg.tagline)}</h1>
-  <p class="lead">Recent fares and the cheapest months to fly between five Australian cities and fifteen cities in India, Sri Lanka, Nepal, Bangladesh and Pakistan.</p>
-</section>
-<section id="routes">
-  <h2>Flights from Australia</h2>
-  <div class="grid">
-  ${origins.map((o) => `<div class="card"><h3>From ${esc(o.city)}</h3><ul class="links">${destinations.map((d) => `<li><a href="${routePath(o, d)}">${esc(d.city)}</a>${fromPrice(o, d)}</li>`).join('')}</ul></div>`).join('\n')}
+const out = origins.flatMap((o) => destinations.map((d) => [o, d]));
+const back = out.map(([o, d]) => [d, o]);
+const cheapest = (pairs) => pairs.map(([a, b]) => [a, b, best(a, b)]).filter((x) => x[2]).sort((a, b) => a[2].price - b[2].price).slice(0, 6);
+const fareList = (title, pairs) => {
+  const rows = cheapest(pairs);
+  if (!rows.length) return '';
+  return `<div><h3>${title}</h3><ul class="deals">${rows.map(([a, b, f]) => `<li><a href="${routePath(a, b)}"><span class="deal-route">${esc(a.city)} to ${esc(b.city)}</span><span class="deal-when">${[shortMonth(f.departure_at), stops(f.transfers)].filter(Boolean).join(', ')}</span><strong>${money(f.price)}</strong></a></li>`).join('')}</ul></div>`;
+};
+const lists = fareList('From Australia', out) + fareList('To Australia', back);
+const searchData = JSON.stringify({
+  au: origins.map((c) => [c.code, c.city, slug(c.city)]),
+  sa: destinations.map((c) => [c.code, c.city, slug(c.city)]),
+  fares: Object.fromEntries([...out, ...back].map(([a, b]) => [a, b, best(a, b)]).filter((x) => x[2]).map(([a, b, f]) => [`${a.code}-${b.code}`, `${money(f.price)} return, ${shortMonth(f.departure_at)}`])),
+}).replace(/</g, '\\u003c');
+const option = (c, sel) => `<option value="${c.code}"${sel ? ' selected' : ''}>${esc(c.city)}</option>`;
+
+const homeHero = `<div class="wrap hero home-hero">
+  <div>
+    <h1>${esc(cfg.headline || cfg.tagline)}</h1>
+    <p class="lead">Recent fares and the cheapest months to fly between five Australian cities and fifteen cities in India, Sri Lanka, Nepal, Bangladesh and Pakistan.</p>
+    <form class="search" action="/flights/" data-base="/">
+      <label for="from">From<select id="from"><optgroup label="Australia">${origins.map((c, i) => option(c, !i)).join('')}</optgroup><optgroup label="South Asia">${destinations.map((c) => option(c)).join('')}</optgroup></select></label>
+      <button type="button" class="swap" aria-label="Swap from and to"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></button>
+      <label for="to">To<select id="to">${destinations.map((c, i) => option(c, !i)).join('')}</select></label>
+      <button class="btn">See fares</button>
+      <p class="seen" aria-live="polite"></p>
+    </form>
+    <script type="application/json" id="routes-data">${searchData}</script>
   </div>
-  <h2>Flights to Australia</h2>
-  <div class="grid">
-  ${Object.entries(countries).map(([code, c]) => `<div class="card"><h3>From ${esc(c.name)}</h3><ul class="links">${destinations.filter((d) => d.country === code).flatMap((d) => origins.map((o) => `<li><a href="${routePath(d, o)}">${esc(d.city)} to ${esc(o.city)}</a>${fromPrice(d, o)}</li>`)).join('')}</ul></div>`).join('\n')}
-  </div>
-</section>
+  <svg class="map" viewBox="0 0 1000 840" role="img" aria-label="Map of routes between Australia and South Asia">${LAND}${out.map(([o, d]) => `<path class="arc${best(o, d) || best(d, o) ? ' has' : ''}" data-pair="${o.code}-${d.code}" d="${arc(o, d)}"/>`).join('')}${[...origins, ...destinations].map((c) => dot(c, HOME_LABELS.has(c.code))).join('')}</svg>
+</div>`;
+const home = `${lists ? `<section id="routes">
+  <h2>Lowest return fares seen recently</h2>
+  <div class="two">${lists}</div>
+  <p class="note">Indicative fares in ${esc(cfg.currency)} from other travellers' recent searches, not live quotes.</p>
+  <a class="btn quiet" href="/flights/">See all ${out.length * 2} routes</a>
+</section>` : `<section id="routes"><h2>Browse every route</h2><a class="btn" href="/flights/">See all ${out.length * 2} routes</a></section>`}
 <section>
   <h2>How it works</h2>
-  <ol>
-    <li>Pick your route to see fares other travellers found in recent searches.</li>
-    <li>Check which month has been cheapest.</li>
-    <li>Follow the link to our booking partner to see the live price and book with the seller.</li>
+  <ol class="steps">
+    <li><h3>Pick your route</h3><p>See fares other travellers found in recent searches.</p></li>
+    <li><h3>Compare months</h3><p>Check which month of departure has been cheapest.</p></li>
+    <li><h3>Book with the seller</h3><p>Follow the link to our booking partner for the live price.</p></li>
   </ol>
-  <p class="note">${DISCLOSURE}</p>
 </section>`;
-write('/', layout({ title: `${cfg.siteName} | ${cfg.tagline}`, description: 'Compare recent fares and cheapest months for flights between Australia and India, Sri Lanka, Nepal, Bangladesh and Pakistan.', urlPath: '/', body: home }));
+write('/', layout({ title: `${cfg.siteName} | ${cfg.tagline}`, description: 'Compare recent fares and cheapest months for flights between Australia and India, Sri Lanka, Nepal, Bangladesh and Pakistan.', urlPath: '/', hero: homeHero, body: home }));
+
+// All flights: one fare grid per direction
+function grid(id, title, prefix, pair) {
+  const rows = Object.entries(countries).map(([code, c]) => `<tbody><tr class="country"><th colspan="${origins.length + 1}" scope="rowgroup"><span>${esc(c.name)}</span></th></tr>${destinations.filter((d) => d.country === code).map((d) => {
+    const cells = origins.map((o) => { const [a, b] = pair(o, d); return [a, b, best(a, b)]; });
+    const seen = cells.filter((x) => x[2]).map((x) => x[2].price);
+    const low = seen.length > 1 ? Math.min(...seen) : null; // nothing to compare with one fare
+    return `<tr><th scope="row">${esc(d.city)}</th>${cells.map(([a, b, f]) => `<td><a href="${routePath(a, b)}" aria-label="${esc(a.city)} to ${esc(b.city)}${f ? `, ${money(f.price)}, ${shortMonth(f.departure_at)}` : ', no recent fares'}"${f ? (f.price === low ? ' class="low"' : '') : ' class="none"'}>${f ? `<strong>${money(f.price)}</strong><span>${shortMonth(f.departure_at)}</span>` : 'Search'}</a></td>`).join('')}</tr>`;
+  }).join('')}</tbody>`).join('\n');
+  return `<section id="${id}">
+  <h2>${title}</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="${title}"><table class="grid"><thead><tr><th scope="col"><span class="vh">City</span></th>${origins.map((o) => `<th scope="col">${prefix} ${esc(o.city)}</th>`).join('')}</tr></thead>
+${rows}</table></div>
+</section>`;
+}
+write('/flights/', layout({
+  title: `All flights between Australia and South Asia | ${cfg.siteName}`,
+  description: `Lowest recent return fares on ${out.length * 2} routes between Australia and India, Sri Lanka, Nepal, Bangladesh and Pakistan.`,
+  urlPath: '/flights/',
+  hero: `<div class="wrap hero page-hero">
+  <p class="crumbs"><a href="/">Home</a> / Flights</p>
+  <h1>Every route, side by side</h1>
+  <p class="lead">The lowest return fare seen recently on each of our ${out.length * 2} routes, with the month of departure. Where we have more than one, the cheapest is highlighted.</p>
+  <p class="jump"><a href="#from-australia">From Australia</a><a href="#to-australia">To Australia</a></p>
+</div>`,
+  body: `${grid('from-australia', 'From Australia', 'From', (o, d) => [o, d])}
+${grid('to-australia', 'To Australia', 'To', (o, d) => [d, o])}
+<p class="note">Indicative fares in ${esc(cfg.currency)} from other travellers' recent searches, not live quotes. "Search" means we have no recent fare for that route; open it to check live prices.</p>`,
+}));
 
 // Static pages
 const contact = cfg.contactEmail ? `<a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>` : 'the contact details on our About page';
@@ -268,12 +354,12 @@ ${cfg.driveSnippet ? '<li><strong>Affiliate script.</strong> Every page loads a 
 <p>We work to keep the site accurate but provide it as general information only.</p>`],
 };
 for (const [urlPath, [title, body]] of Object.entries(pages)) {
-  write(urlPath, layout({ title: `${title} | ${cfg.siteName}`, description: `${title} for ${cfg.siteName}.`, urlPath, body: `<article class="prose">${body}</article>` }));
+  write(urlPath, layout({ title: `${title} | ${cfg.siteName}`, description: `${title} for ${cfg.siteName}.`, urlPath, hero: `<div class="wrap hero page-hero">${body.match(/<h1>.*?<\/h1>/)[0]}</div>`, body: `<article class="prose">${body.replace(/<h1>.*?<\/h1>/, '')}</article>` }));
   urls.push(urlPath);
 }
 
 // Assets
-fs.writeFileSync(path.join(dist, 'style.css'), fs.readFileSync(path.join(root, 'scripts/style.css')));
+fs.cpSync(path.join(root, 'assets'), dist, { recursive: true });
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${cfg.domain}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(cfg.domain + u)}</loc><lastmod>${isoDay(now)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
