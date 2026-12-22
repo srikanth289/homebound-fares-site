@@ -1,0 +1,29 @@
+.explorer { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 48px; padding-block: 40px 64px; align-items: start; }
+.filters { color: var(--ink); }
+.filters form { display: grid; gap: 20px; }
+.filters header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.filters h2 { margin: 0; font-size: 1.3rem; }
+.filters .switch { display: flex; }
+.filters .switch label { flex: auto; }
+.filters .switch span { justify-content: center; padding: 0 8px; }
+.filters input[type="range"] { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--rani); }
+.filters output { color: var(--ink); }
+.checks { margin: 0; padding: 0; border: 0; }
+.checks legend { padding: 0; }
+.checks > div { max-height: 264px; overflow-y: auto; margin-top: 4px; border-block: 1px solid var(--line); }
+.checks label { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--ink); font-size: 0.98rem; font-weight: 500; cursor: pointer; }
+.checks input { width: 20px; height: 20px; margin: 0 0 0 2px; accent-color: var(--rani); flex: none; }
+.close { width: 44px; height: 44px; padding: 10px; border: 0; background: none; cursor: pointer; }
+.close svg { display: block; fill: none; stroke: var(--ink); stroke-width: 2; }
+@media (min-width: 961px) {
+  .filters { display: block; position: sticky; top: 24px; width: auto; max-width: none; max-height: calc(100vh - 48px); overflow-y: auto; margin: 0; padding: 0 6px 6px; border: 0; }
+  .filters .close, .filters .apply, .open-filters { display: none; }
+}
+@media (max-width: 960px) {
+  .explorer { display: block; padding-block: 28px 44px; }
+  .filters { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 12px 18px 0; border: 0; border-radius: 14px 14px 0 0; overscroll-behavior: contain; }
+  .filters::backdrop { background: rgb(6 40 45 / 0.6); }
+  .filters .clear { margin-left: auto; }
+  .filters .checks > div { max-height: none; }
+  .filters .apply { position: sticky; bottom: 0; margin-inline: -18px; min-height: 60px; border-radius: 0; }
+}

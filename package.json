@@ -5,7 +5,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "prices": "node scripts/fetch-prices.mjs",
-    "coverage": "node scripts/fetch-prices.mjs --sample"
+    "coverage": "node scripts/fetch-prices.mjs --sample",
+    "test": "node --test"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

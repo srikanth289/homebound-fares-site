@@ -1,0 +1,20 @@
+.quote { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--peacock-line); }
+.quote p { margin: 0 0 18px; }
+.quote .quote-label { margin: 0; color: var(--on-peacock); }
+.quote .big-price { margin: 4px 0; font-size: clamp(3.4rem, 8vw, 5rem); line-height: 1; font-weight: 700; letter-spacing: -0.04em; }
+.quote .fine { margin: 14px 0 0; font-size: 0.9rem; color: var(--on-peacock); }
+.months { display: grid; gap: 2px; max-width: 880px; }
+.months button { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 4.6em; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 10px; margin-left: -10px; border: 0; border-radius: 6px; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.months button:hover { background: var(--mist); }
+.months button[aria-pressed="true"] { background: var(--peacock); color: #fff; }
+.months b { display: block; height: 24px; background: #a9c9c8; border-radius: 3px; }
+.months .low b { background: var(--rani); }
+.months strong { text-align: right; font-weight: 650; }
+.months .low:not([aria-pressed="true"]) strong { color: var(--rani-dark); }
+.dock { display: none; }
+@media (max-width: 860px) {
+  .dock { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
+  .dock p { margin: 0; font-size: 0.85rem; line-height: 1.2; color: var(--muted); }
+  .dock strong { display: block; font-size: 1.4rem; letter-spacing: -0.02em; color: var(--ink); }
+}
+.alert-form { display: grid; gap: 14px; max-width: 440px; }

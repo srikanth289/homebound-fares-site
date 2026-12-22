@@ -40,7 +40,7 @@ Every "Check live price" button is built from `affiliateLinkTemplate`. It goes t
 
 1. In your Travelpayouts dashboard, use the link generator to create a link to a flight search for one route.
 2. Paste it into `affiliateLinkTemplate`, replacing the specifics with placeholders:
-   `{origin}`, `{destination}` (airport codes), `{depart_ddmm}`, `{return_ddmm}` (for example 1402), `{depart_date}`, `{return_date}` (for example 2027-02-14), `{marker}`.
+   `{origin}`, `{destination}` (airport codes), `{depart_ddmm}`, `{return_ddmm}` (for example 1402), `{depart_date}`, `{return_date}` (for example 2027-02-14), `{marker}`, `{passengers}` (cabin, adults, children and infants, for example `c211`).
 3. Rebuild, click a button on the built site, and confirm the click appears in your Travelpayouts statistics.
 
 A link without a working marker earns nothing.
@@ -65,6 +65,10 @@ A link without a working marker earns nothing.
 
 Add cities to `origins` or `destinations` in `data/airports.json`, with `lon` and `lat` for the map, and rebuild. Airline names come from `data/airlines.json`; a code that is not listed there is shown as is. A new destination country needs an entry under `countries`.
 
-## Design files
+## How the code is organised
 
-`assets/` is copied to the site as is: `style.css`, `site.js` (home page search), `map.svg` (coastlines from Natural Earth, public domain) and the Schibsted Grotesk font (SIL Open Font License).
+- `scripts/build.mjs` runs the build. `scripts/lib` loads data and draws the page shell and map, `scripts/components` holds the search box and partner links, and `scripts/pages` has one file per kind of page.
+- `assets/css` has one stylesheet per module, joined in file-name order and placed in each page.
+- `assets/js/shared.js` holds fares, dates, filters and booking links, and is used by both the build and the browser. `search-form.js` runs the search box; `home.js`, `flights.js` and `route.js` run their pages.
+- `assets/map.svg` has coastlines from Natural Earth (public domain). The Schibsted Grotesk font is under the SIL Open Font License.
+- `npm test` checks booking links, dates and filters.

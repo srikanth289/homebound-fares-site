@@ -5,7 +5,7 @@
   "domain": "https://example.com",
   "currency": "AUD",
   "marker": "827185",
-  "affiliateLinkTemplate": "https://tp.media/r?marker={marker}&trs=622212&p=4114&campaign_id=100&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2F{origin}{depart_ddmm}{destination}{return_ddmm}1",
+  "affiliateLinkTemplate": "https://tp.media/r?marker={marker}&trs=622212&p=4114&campaign_id=100&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2F{origin}{depart_ddmm}{destination}{return_ddmm}{passengers}",
   "alertFormAction": "",
   "analyticsSnippet": "",
   "driveSnippet": "<script nowprocket data-noptimize=\"1\" data-cfasync=\"false\" data-wpfc-render=\"false\" seraph-accel-crit=\"1\" data-no-defer=\"1\" data-cmp-ab=\"2\">\n  (function () {\n      var script = document.createElement(\"script\");\n      script.async = 1;\n      script.setAttribute(\"data-cmp-ab\",\"2\");\n      script.src = 'https://emrldtp.cc/NjIyMjEy.js?t=622212';\n      document.head.appendChild(script);\n  })();\n</script>",

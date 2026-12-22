@@ -1,0 +1,28 @@
+.band { background: var(--peacock); color: #fff; }
+.site-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-block: 16px; }
+.brand { font-weight: 750; font-size: 1.2rem; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
+.site-header nav { display: flex; gap: 24px; }
+.site-header nav a { color: var(--on-peacock); text-decoration: none; padding: 9px 0; }
+.site-header nav a:hover, .site-header nav a[aria-current] { color: #fff; box-shadow: inset 0 -2px var(--blush); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: center; padding-block: 16px 48px; }
+.page-hero, .flights-hero { display: block; padding-block: 40px 56px; }
+.flights-hero { padding-block: 24px 40px; }
+.flights-hero h1 { margin-bottom: 24px; }
+.home-hero .search, .own-dates { grid-column: 1 / -1; }
+.lead { font-size: 1.15rem; color: var(--on-peacock); max-width: 52ch; margin: 18px 0 0; }
+.crumbs { font-size: 0.92rem; color: var(--on-peacock); margin: 0 0 20px; }
+.crumbs a { color: inherit; }
+.map { display: block; width: 100%; max-height: 430px; overflow: visible; }
+.map .arc { fill: none; stroke: var(--blush); stroke-width: 2; opacity: 0; transition: opacity 0.2s; }
+.map .arc.has { opacity: 0.3; }
+.map .arc.on { opacity: 1; stroke-width: 5; stroke-linecap: round; }
+.map circle { fill: #fff; }
+.map text { fill: #fff; font-size: 27px; font-weight: 500; paint-order: stroke; stroke: var(--peacock); stroke-width: 6px; stroke-linejoin: round; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 16px 36px; }
+  .home-hero .search, .route-hero .own-dates { order: 1; }
+  .hero .map { order: 2; }
+  .map text { font-size: 34px; }
+  .home-hero [data-city="ADL"] text { display: none; }
+}
+@media (max-width: 600px) { .site-header { padding-block: 10px; } .site-header nav { gap: 18px; font-size: 0.95rem; } }

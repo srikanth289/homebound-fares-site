@@ -1,0 +1,10 @@
+.prose { max-width: 68ch; padding-block: 40px 32px; font-size: 1.08rem; }
+.prose li { margin-bottom: 12px; }
+.site-footer { background: var(--mist); font-size: 0.95rem; color: var(--muted); padding-block: 48px; }
+.site-footer .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px 64px; }
+.site-footer .brand { color: var(--peacock); margin: 0 0 8px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.site-footer nav a { color: var(--ink); padding: 10px 0; }
+.site-footer p { margin: 0 0 12px; }
+@media (max-width: 860px) { .site-footer .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }

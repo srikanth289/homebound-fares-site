@@ -1,0 +1,23 @@
+.overview { content-visibility: auto; contain-intrinsic-size: auto 1500px; }
+.scroll { overflow-x: auto; }
+.grid { width: 100%; min-width: 760px; border-collapse: collapse; table-layout: fixed; }
+.grid th { text-align: left; font-weight: 600; padding: 10px 12px; background: #fff; }
+.grid thead th { font-size: 0.95rem; color: var(--muted); vertical-align: bottom; }
+.grid tr > :first-child { position: sticky; left: 0; z-index: 1; padding-left: 0; }
+.grid tbody tr:not(.country) { border-top: 1px solid var(--line); }
+.grid .country th { padding-top: 32px; font-size: 1.25rem; font-weight: 650; color: var(--peacock); }
+.grid .country span { position: sticky; left: 0; }
+.grid td { padding: 4px; }
+.grid td a { display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding: 6px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.25; }
+.grid td strong { font-size: 1.15rem; font-weight: 650; }
+.grid td span { font-size: 0.85rem; color: var(--muted); }
+.grid td .low { background: var(--rani-soft); }
+.grid td .low strong { color: var(--rani-dark); }
+.grid td .none { color: var(--muted); font-size: 0.95rem; }
+.grid td a:hover { background: var(--peacock); color: #fff; }
+.grid td a:hover * { color: #fff; }
+@media (max-width: 600px) {
+  .grid { min-width: 640px; }
+  .grid tr > :first-child:not([colspan]) { width: 104px; }
+  .grid th { font-size: 0.95rem; }
+}
