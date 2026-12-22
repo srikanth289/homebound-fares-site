@@ -36,7 +36,7 @@ It builds 150 route pages, a home page and four information pages, with no depen
 
 ## Affiliate links: verify before launch
 
-Every "Check live price" button is built from `affiliateLinkTemplate`. The default points at an Aviasales search with your marker attached. Link formats are set by the affiliate programme and can change, so:
+Every "Check live price" button is built from `affiliateLinkTemplate`. It goes through the Travelpayouts redirect (`tp.media/r`), which records the click and then opens the Aviasales search. In it, `trs` is the Travelpayouts project ID, `p` and `campaign_id` identify the Aviasales programme, and `u` is the encoded search address. Link formats are set by the affiliate programme and can change, so:
 
 1. In your Travelpayouts dashboard, use the link generator to create a link to a flight search for one route.
 2. Paste it into `affiliateLinkTemplate`, replacing the specifics with placeholders:
