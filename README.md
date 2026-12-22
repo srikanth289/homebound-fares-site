@@ -15,6 +15,7 @@ It builds 150 route pages, a home page and four information pages, with no depen
    - `operatorName`, `abn`, `contactEmail`: shown on the About page and footer when filled in.
    - `alertFormAction`: leave empty to hide the alert sign-up form, or set it to the form address from your email service.
    - `analyticsSnippet`: optional script tag from your analytics tool.
+   - `driveSnippet`: optional Travelpayouts Drive code, added to the head of every page. The Privacy page mentions it when set. Leave empty to turn it off.
 2. **Run the coverage test** (needs your Travelpayouts API token):
    ```
    TRAVELPAYOUTS_TOKEN=your_token npm run coverage

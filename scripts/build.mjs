@@ -79,6 +79,7 @@ function layout({ title, description, urlPath, body }) {
 <link rel="canonical" href="${esc(cfg.domain + urlPath)}">
 <link rel="stylesheet" href="/style.css">
 ${cfg.analyticsSnippet || ''}
+${cfg.driveSnippet || ''}
 </head>
 <body>
 <header class="site-header">
@@ -255,7 +256,8 @@ ${cfg.contactEmail ? `<p>Contact: ${contact}</p>` : ''}`],
   '/privacy/': ['Privacy', `<h1>Privacy</h1>
 <p>We collect as little personal information as we can.</p>
 <ul>
-<li><strong>Browsing.</strong> ${cfg.analyticsSnippet ? 'We use an analytics service to count visits and see which pages are used.' : 'We do not run analytics or advertising trackers on this site.'}</li>
+<li><strong>Browsing.</strong> ${cfg.analyticsSnippet ? 'We use an analytics service to count visits and see which pages are used.' : cfg.driveSnippet ? 'We do not run a separate analytics service on this site.' : 'We do not run analytics or advertising trackers on this site.'}</li>
+${cfg.driveSnippet ? '<li><strong>Affiliate script.</strong> Every page loads a script from our affiliate network, Travelpayouts. It can turn links to travel sites into affiliate links and add travel offers. Loading it sends Travelpayouts your IP address and browser details, and it may use cookies or similar technology. The <a href="https://support.travelpayouts.com/hc/en-us/articles/360004121052-Privacy-Policy" rel="noopener" target="_blank">Travelpayouts privacy policy</a> applies to what it collects.</li>' : ''}
 <li><strong>Fare alerts.</strong> If you sign up for alerts we store your email address and the route you chose, and use them only to send those alerts. Every email has an unsubscribe link.</li>
 <li><strong>Booking partners.</strong> When you follow a link to a booking partner, that partner's own privacy policy applies. Partners use a tracking code in the link to record that you came from us.</li>
 </ul>
