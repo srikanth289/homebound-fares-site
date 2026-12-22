@@ -16,6 +16,7 @@ cfg.domain = (process.env.SITE_URL || cfg.domain).replace(/\/+$/, '');
 const basePath = new URL(cfg.domain).pathname.replace(/\/+$/, '');
 const { origins, destinations, countries } = read('data/airports.json');
 const airlines = read('data/airlines.json');
+const partners = read('data/partners.json');
 let prices = {};
 try { prices = read('data/prices.json'); } catch { /* no prices yet */ }
 
@@ -154,6 +155,15 @@ const shortMonth = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1].slice(0, 3)} 
 const stops = (n) => (n === null ? '' : n === 0 ? 'Nonstop' : n === 1 ? '1 stop' : `${n} stops`);
 const buy = (cls, href, text) => `<a class="${cls}" rel="sponsored nofollow noopener" target="_blank" href="${esc(href)}">${text}</a>`;
 
+const second = partners.flights
+  ? `<p class="second">Or ${buy('', partners.flights.url, `search on ${esc(partners.flights.name)}`)} and enter your route and dates there.</p>`
+  : '';
+const extras = partners.extras?.length ? `<section>
+  <h2>For the rest of your trip</h2>
+  <ul class="extras">${partners.extras.map((x) => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${buy('', x.url, `Visit ${esc(x.name)}`)}</li>`).join('')}</ul>
+  <p class="note">These are affiliate links. We may earn a commission if you buy, at no extra cost to you.</p>
+</section>` : '';
+
 function routePage(from, to, country, toAustralia) {
   const urlPath = routePath(from, to);
   const data = freshOffers(from.code, to.code);
@@ -175,6 +185,7 @@ function routePage(from, to, country, toAustralia) {
     <p class="big-price">${money(top.price)}</p>
     <p>${shortDate(top.departure_at)}${top.return_at ? ` to ${shortDate(top.return_at)}` : ''}${top.airline ? `, ${esc(airlines[top.airline] || top.airline)}` : ''}</p>
     ${buy('btn', bookingLink(from.code, to.code, top.departure_at, top.return_at), 'Check live price')}
+    ${second}
     <p class="fine">Seen in searches up to ${niceDate(data.fetched_at)}. Not a live quote.</p>`;
     fares = `${months.length > 1 ? `<section>
   <h2>Cheapest fare seen by month of departure</h2>
@@ -196,7 +207,8 @@ function routePage(from, to, country, toAustralia) {
 </section>`;
   } else {
     quote = `<p>We do not have recent fares for this route yet. Search live prices with our booking partner.</p>
-    ${buy('btn', bookingLink(from.code, to.code), 'Search live fares')}`;
+    ${buy('btn', bookingLink(from.code, to.code), 'Search live fares')}
+    ${second}`;
   }
 
   const peak = toAustralia
@@ -221,6 +233,7 @@ function routePage(from, to, country, toAustralia) {
   <p class="measure">${peak} Booking a few months ahead for those dates usually gives more choice of routings.</p>
 </section>
 ${alertForm(label)}
+${extras}
 <section>
   <h2>More flights from ${esc(from.city)}</h2>
   <ul class="tiles">${siblings.map((x) => { const f = best(from, x); return `<li><a href="${routePath(from, x)}"><span>${esc(from.city)} to ${esc(x.city)}</span>${f ? `<strong>${money(f.price)}</strong>` : ''}</a></li>`; }).join('')}</ul>
@@ -296,7 +309,8 @@ const home = `${lists ? `<section id="routes">
     <li><h3>Compare months</h3><p>Check which month of departure has been cheapest.</p></li>
     <li><h3>Book with the seller</h3><p>Follow the link to our booking partner for the live price.</p></li>
   </ol>
-</section>`;
+</section>
+${extras}`;
 write('/', layout({ title: `${cfg.siteName} | ${cfg.tagline}`, description: 'Compare recent fares and cheapest months for flights between Australia and India, Sri Lanka, Nepal, Bangladesh and Pakistan.', urlPath: '/', hero: homeHero, body: home }));
 
 // All flights: one fare grid per direction

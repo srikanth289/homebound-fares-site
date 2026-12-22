@@ -1,0 +1,9 @@
+{
+  "flights": { "name": "Kiwi.com", "url": "https://kiwi.tp.st/u6fpUO63" },
+  "extras": [
+    { "name": "GigSky", "title": "Travel eSIM", "text": "Mobile data without swapping your SIM card. Check that your phone and destination are supported.", "url": "https://gigsky.tp.st/VdNOSXgv" },
+    { "name": "GetTransfer", "title": "Airport transfers", "text": "Book a car and driver before you land.", "url": "https://gettransfer.tp.st/ek4GPRh1" },
+    { "name": "Klook", "title": "Tours and activities", "text": "Current deals on tours, attractions and things to do.", "url": "https://klook.tp.st/9vKUzCJI" },
+    { "name": "AirHelp", "title": "Flight disruption help", "text": "Paid membership for help with flight disruptions. Check what it covers on your route before you buy.", "url": "https://airhelp.tp.st/Tt8KAPcX" }
+  ]
+}

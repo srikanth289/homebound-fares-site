@@ -45,6 +45,10 @@ Every "Check live price" button is built from `affiliateLinkTemplate`. It goes t
 
 A link without a working marker earns nothing.
 
+## Partner links
+
+`data/partners.json` holds the other Travelpayouts partners. `flights` is the second flight search on route pages, and `extras` is the "For the rest of your trip" section. Remove an entry to hide it.
+
 ## What to check yourself
 
 - **API response format.** `scripts/fetch-prices.mjs` was written from the Travelpayouts Data API documentation and has not been run against the live API. If the first run reports zero coverage for every pair, check the endpoint and field names against the current documentation.
