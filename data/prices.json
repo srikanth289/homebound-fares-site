@@ -1,9 +1,9 @@
 {
   "MEL-DEL": {
-    "fetched_at": "2026-12-27T22:26:21.217Z",
+    "fetched_at": "2026-12-29T01:59:01.966Z",
     "offers": [
       {
-        "price": 1045,
+        "price": 1051,
         "airline": "UL",
         "departure_at": "2027-02-15T07:10:00+11:00",
         "return_at": "2027-03-07T05:15:00+05:30",
@@ -31,13 +31,6 @@
         "transfers": 2
       },
       {
-        "price": 1116,
-        "airline": "TR",
-        "departure_at": "2027-01-18T13:25:00+11:00",
-        "return_at": "2027-03-06T14:15:00+05:30",
-        "transfers": 1
-      },
-      {
         "price": 1148,
         "airline": "TR",
         "departure_at": "2027-02-02T22:35:00+11:00",
@@ -45,58 +38,23 @@
         "transfers": 1
       },
       {
-        "price": 1177,
-        "airline": "CX",
-        "departure_at": "2027-01-15T08:40:00+11:00",
-        "return_at": "2027-03-06T01:40:00+05:30",
-        "transfers": 1
-      },
-      {
-        "price": 1183,
-        "airline": "8B",
-        "departure_at": "2027-01-17T05:30:00+11:00",
-        "return_at": "2027-03-04T00:20:00+05:30",
-        "transfers": 1
-      },
-      {
-        "price": 1234,
-        "airline": "JQ",
-        "departure_at": "2027-01-15T16:00:00+11:00",
-        "return_at": "2027-03-04T14:15:00+05:30",
-        "transfers": 1
-      },
-      {
-        "price": 1235,
-        "airline": "JQ",
-        "departure_at": "2027-01-15T07:00:00+11:00",
-        "return_at": "2027-03-05T09:20:00+05:30",
-        "transfers": 1
-      },
-      {
-        "price": 1822,
-        "airline": "OD",
-        "departure_at": "2027-01-05T21:45:00+11:00",
-        "return_at": "2027-01-22T22:05:00+05:30",
-        "transfers": 1
+        "price": 1267,
+        "airline": "VN",
+        "departure_at": "2027-10-03T11:35:00+11:00",
+        "return_at": "2027-10-10T23:35:00+05:30",
+        "transfers": 2
       }
     ]
   },
   "DEL-MEL": {
-    "fetched_at": "2026-12-27T22:26:21.682Z",
+    "fetched_at": "2026-12-29T01:59:02.673Z",
     "offers": [
       {
-        "price": 1064,
-        "airline": "OD",
-        "departure_at": "2027-03-03T22:05:00+05:30",
-        "return_at": "2027-03-10T13:25:00+11:00",
-        "transfers": 1
-      },
-      {
-        "price": 1136,
-        "airline": "OD",
-        "departure_at": "2027-02-20T22:05:00+05:30",
-        "return_at": "2027-03-13T11:25:00+11:00",
-        "transfers": 1
+        "price": 1081,
+        "airline": "VJ",
+        "departure_at": "2027-03-03T00:05:00+05:30",
+        "return_at": "2027-03-10T22:35:00+11:00",
+        "transfers": 3
       },
       {
         "price": 1688,
@@ -146,7 +104,7 @@
     ]
   },
   "MEL-COK": {
-    "fetched_at": "2026-12-27T22:26:25.531Z",
+    "fetched_at": "2026-12-29T01:59:07.559Z",
     "offers": [
       {
         "price": 1776,
@@ -165,7 +123,7 @@
     ]
   },
   "MEL-ATQ": {
-    "fetched_at": "2026-12-27T22:26:28.139Z",
+    "fetched_at": "2026-12-29T01:59:10.902Z",
     "offers": [
       {
         "price": 1193,
@@ -177,7 +135,7 @@
     ]
   },
   "ATQ-MEL": {
-    "fetched_at": "2026-12-27T22:26:28.560Z",
+    "fetched_at": "2026-12-29T01:59:11.348Z",
     "offers": [
       {
         "price": 1207,
@@ -189,8 +147,15 @@
     ]
   },
   "MEL-CMB": {
-    "fetched_at": "2026-12-27T22:26:29.020Z",
+    "fetched_at": "2026-12-29T01:59:11.982Z",
     "offers": [
+      {
+        "price": 919,
+        "airline": "D7",
+        "departure_at": "2027-02-15T06:15:00+11:00",
+        "return_at": "2027-03-09T19:55:00+05:30",
+        "transfers": 1
+      },
       {
         "price": 1040,
         "airline": "SQ",
@@ -208,7 +173,7 @@
     ]
   },
   "CMB-MEL": {
-    "fetched_at": "2026-12-27T22:26:29.436Z",
+    "fetched_at": "2026-12-29T01:59:12.433Z",
     "offers": [
       {
         "price": 1015,
@@ -223,20 +188,6 @@
         "departure_at": "2026-12-31T22:50:00+05:30",
         "return_at": "2027-01-10T06:15:00+11:00",
         "transfers": 1
-      },
-      {
-        "price": 1214,
-        "airline": "AK",
-        "departure_at": "2027-01-05T22:50:00+05:30",
-        "return_at": "2027-02-15T06:15:00+11:00",
-        "transfers": 1
-      },
-      {
-        "price": 1222,
-        "airline": "AK",
-        "departure_at": "2027-02-13T22:50:00+05:30",
-        "return_at": "2027-02-19T22:35:00+11:00",
-        "transfers": 2
       },
       {
         "price": 1286,
@@ -297,7 +248,7 @@
     ]
   },
   "MEL-KTM": {
-    "fetched_at": "2026-12-27T22:26:29.891Z",
+    "fetched_at": "2026-12-29T01:59:12.996Z",
     "offers": [
       {
         "price": 799,
@@ -354,11 +305,18 @@
         "departure_at": "2027-07-23T09:15:00+10:00",
         "return_at": "2027-09-02T22:50:00+05:45",
         "transfers": 1
+      },
+      {
+        "price": 1242,
+        "airline": "MU",
+        "departure_at": "2027-05-21T11:00:00+10:00",
+        "return_at": "2027-05-31T11:45:00+05:45",
+        "transfers": 2
       }
     ]
   },
   "DAC-MEL": {
-    "fetched_at": "2026-12-27T22:26:31.256Z",
+    "fetched_at": "2026-12-29T01:59:14.692Z",
     "offers": [
       {
         "price": 1473,
@@ -370,7 +328,7 @@
     ]
   },
   "MEL-LHE": {
-    "fetched_at": "2026-12-27T22:26:31.796Z",
+    "fetched_at": "2026-12-29T01:59:15.157Z",
     "offers": [
       {
         "price": 1758,
@@ -382,7 +340,7 @@
     ]
   },
   "LHE-MEL": {
-    "fetched_at": "2026-12-27T22:26:32.186Z",
+    "fetched_at": "2026-12-29T01:59:15.616Z",
     "offers": [
       {
         "price": 2072,
@@ -408,7 +366,7 @@
     ]
   },
   "MEL-ISB": {
-    "fetched_at": "2026-12-27T22:26:32.656Z",
+    "fetched_at": "2026-12-29T01:59:16.196Z",
     "offers": [
       {
         "price": 1566,
@@ -420,7 +378,7 @@
     ]
   },
   "SYD-DEL": {
-    "fetched_at": "2026-12-27T22:26:34.456Z",
+    "fetched_at": "2026-12-29T01:59:18.576Z",
     "offers": [
       {
         "price": 823,
@@ -451,6 +409,13 @@
         "transfers": 1
       },
       {
+        "price": 1197,
+        "airline": "SQ",
+        "departure_at": "2027-04-02T21:45:00+11:00",
+        "return_at": "2027-05-01T22:35:00+05:30",
+        "transfers": 1
+      },
+      {
         "price": 1232,
         "airline": "TR",
         "departure_at": "2027-04-03T21:45:00+11:00",
@@ -460,8 +425,15 @@
     ]
   },
   "DEL-SYD": {
-    "fetched_at": "2026-12-27T22:26:34.957Z",
+    "fetched_at": "2026-12-29T01:59:19.249Z",
     "offers": [
+      {
+        "price": 1178,
+        "airline": "OD",
+        "departure_at": "2027-03-08T22:05:00+05:30",
+        "return_at": "2027-03-14T22:15:00+11:00",
+        "transfers": 1
+      },
       {
         "price": 1189,
         "airline": "OD",
@@ -592,7 +564,7 @@
     ]
   },
   "SYD-CMB": {
-    "fetched_at": "2026-12-27T22:26:43.569Z",
+    "fetched_at": "2026-12-29T01:59:29.400Z",
     "offers": [
       {
         "price": 959,
@@ -609,16 +581,65 @@
         "transfers": 1
       },
       {
-        "price": 1081,
+        "price": 1125,
         "airline": "OD",
         "departure_at": "2027-02-12T09:50:00+11:00",
         "return_at": "2027-02-24T21:45:00+05:30",
+        "transfers": 1
+      },
+      {
+        "price": 1257,
+        "airline": "MU",
+        "departure_at": "2027-02-01T12:00:00+11:00",
+        "return_at": "2027-02-06T20:50:00+05:30",
+        "transfers": 2
+      },
+      {
+        "price": 1286,
+        "airline": "OD",
+        "departure_at": "2027-02-01T09:50:00+11:00",
+        "return_at": "2027-02-07T22:50:00+05:30",
+        "transfers": 1
+      },
+      {
+        "price": 1319,
+        "airline": "OD",
+        "departure_at": "2027-02-01T09:50:00+11:00",
+        "return_at": "2027-02-05T10:25:00+05:30",
+        "transfers": 1
+      },
+      {
+        "price": 1347,
+        "airline": "MU",
+        "departure_at": "2027-02-01T12:00:00+11:00",
+        "return_at": "2027-02-04T20:50:00+05:30",
+        "transfers": 2
+      },
+      {
+        "price": 1364,
+        "airline": "OD",
+        "departure_at": "2027-02-01T09:50:00+11:00",
+        "return_at": "2027-02-03T21:45:00+05:30",
+        "transfers": 1
+      },
+      {
+        "price": 1389,
+        "airline": "OD",
+        "departure_at": "2027-02-01T09:50:00+11:00",
+        "return_at": "2027-02-02T22:50:00+05:30",
+        "transfers": 1
+      },
+      {
+        "price": 1462,
+        "airline": "OD",
+        "departure_at": "2027-02-01T09:50:00+11:00",
+        "return_at": "2027-02-01T22:50:00+05:30",
         "transfers": 1
       }
     ]
   },
   "CMB-SYD": {
-    "fetched_at": "2026-12-27T22:26:44.019Z",
+    "fetched_at": "2026-12-29T01:59:29.862Z",
     "offers": [
       {
         "price": 1243,
@@ -658,7 +679,7 @@
     ]
   },
   "SYD-KTM": {
-    "fetched_at": "2026-12-27T22:26:44.455Z",
+    "fetched_at": "2026-12-29T01:59:30.419Z",
     "offers": [
       {
         "price": 927,
@@ -710,24 +731,10 @@
         "transfers": 1
       },
       {
-        "price": 954,
-        "airline": "MU",
-        "departure_at": "2027-05-01T20:30:00+10:00",
-        "return_at": "2027-06-15T16:35:00+05:45",
-        "transfers": 2
-      },
-      {
         "price": 970,
         "airline": "SQ",
         "departure_at": "2027-07-23T07:25:00+10:00",
         "return_at": "2027-09-05T22:50:00+05:45",
-        "transfers": 1
-      },
-      {
-        "price": 1024,
-        "airline": "CX",
-        "departure_at": "2027-04-19T10:10:00+10:00",
-        "return_at": "2027-05-04T23:00:00+05:45",
         "transfers": 1
       },
       {
@@ -736,6 +743,13 @@
         "departure_at": "2027-07-15T10:10:00+10:00",
         "return_at": "2027-08-24T23:00:00+05:45",
         "transfers": 1
+      },
+      {
+        "price": 1059,
+        "airline": "MU",
+        "departure_at": "2027-05-01T20:30:00+10:00",
+        "return_at": "2027-06-15T16:35:00+05:45",
+        "transfers": 2
       },
       {
         "price": 1658,
@@ -752,13 +766,6 @@
         "transfers": 2
       },
       {
-        "price": 1873,
-        "airline": "CX",
-        "departure_at": "2027-01-18T22:20:00+11:00",
-        "return_at": "2027-01-24T13:55:00+05:45",
-        "transfers": 1
-      },
-      {
         "price": 2426,
         "airline": "TR",
         "departure_at": "2026-12-29T20:05:00+11:00",
@@ -768,7 +775,7 @@
     ]
   },
   "KTM-SYD": {
-    "fetched_at": "2026-12-27T22:26:44.923Z",
+    "fetched_at": "2026-12-29T01:59:30.897Z",
     "offers": [
       {
         "price": 2694,
@@ -780,22 +787,8 @@
     ]
   },
   "SYD-DAC": {
-    "fetched_at": "2026-12-27T22:26:45.333Z",
+    "fetched_at": "2026-12-29T01:59:31.480Z",
     "offers": [
-      {
-        "price": 1005,
-        "airline": "CZ",
-        "departure_at": "2027-02-27T11:25:00+11:00",
-        "return_at": "2027-03-27T23:25:00+06:00",
-        "transfers": 1
-      },
-      {
-        "price": 1097,
-        "airline": "MU",
-        "departure_at": "2027-04-05T10:00:00+10:00",
-        "return_at": "2027-04-15T14:00:00+06:00",
-        "transfers": 2
-      },
       {
         "price": 1134,
         "airline": "CA",
@@ -816,26 +809,19 @@
         "departure_at": "2027-01-15T12:00:00+11:00",
         "return_at": "2027-02-14T14:00:00+06:00",
         "transfers": 2
-      },
-      {
-        "price": 1221,
-        "airline": "SQ",
-        "departure_at": "2027-04-02T08:25:00+11:00",
-        "return_at": "2027-04-17T23:55:00+06:00",
-        "transfers": 1
-      },
-      {
-        "price": 1254,
-        "airline": "MU",
-        "departure_at": "2027-04-06T11:00:00+10:00",
-        "return_at": "2027-04-15T14:00:00+06:00",
-        "transfers": 2
       }
     ]
   },
   "DAC-SYD": {
-    "fetched_at": "2026-12-27T22:26:45.798Z",
+    "fetched_at": "2026-12-29T01:59:32.098Z",
     "offers": [
+      {
+        "price": 1221,
+        "airline": "AI",
+        "departure_at": "2027-03-01T15:45:00+06:00",
+        "return_at": "2027-03-10T22:30:00+11:00",
+        "transfers": 1
+      },
       {
         "price": 1324,
         "airline": "AI",
@@ -867,7 +853,7 @@
     ]
   },
   "SYD-LHE": {
-    "fetched_at": "2026-12-27T22:26:46.200Z",
+    "fetched_at": "2026-12-29T01:59:32.671Z",
     "offers": [
       {
         "price": 1812,
@@ -884,37 +870,30 @@
         "transfers": 2
       },
       {
-        "price": 2444,
-        "airline": "QR",
-        "departure_at": "2026-12-29T09:30:00+11:00",
-        "return_at": "2027-01-25T09:00:00+05:00",
-        "transfers": 2
-      },
-      {
         "price": 2445,
         "airline": "QR",
         "departure_at": "2026-12-30T06:00:00+11:00",
         "return_at": "2027-01-25T09:00:00+05:00",
         "transfers": 2
+      },
+      {
+        "price": 2639,
+        "airline": "UL",
+        "departure_at": "2026-12-29T22:00:00+11:00",
+        "return_at": "2027-01-25T12:40:00+05:00",
+        "transfers": 2
       }
     ]
   },
   "BNE-DEL": {
-    "fetched_at": "2026-12-27T22:26:48.842Z",
+    "fetched_at": "2026-12-29T01:59:36.556Z",
     "offers": [
       {
-        "price": 1095,
-        "airline": "MH",
-        "departure_at": "2027-02-28T08:30:00+10:00",
-        "return_at": "2027-03-14T13:25:00+05:30",
+        "price": 4011,
+        "airline": "VA",
+        "departure_at": "2026-12-29T16:05:00+10:00",
+        "return_at": "2027-01-02T13:45:00+05:30",
         "transfers": 1
-      },
-      {
-        "price": 2214,
-        "airline": "QF",
-        "departure_at": "2026-12-29T06:25:00+10:00",
-        "return_at": "2027-01-02T01:40:00+05:30",
-        "transfers": 2
       }
     ]
   },
@@ -943,7 +922,7 @@
     ]
   },
   "BOM-PER": {
-    "fetched_at": "2026-12-27T22:27:03.282Z",
+    "fetched_at": "2026-12-29T01:59:54.939Z",
     "offers": [
       {
         "price": 832,
@@ -1024,7 +1003,7 @@
     ]
   },
   "PER-KTM": {
-    "fetched_at": "2026-12-27T22:27:10.780Z",
+    "fetched_at": "2026-12-29T02:00:07.052Z",
     "offers": [
       {
         "price": 675,
@@ -1048,7 +1027,7 @@
     ]
   },
   "ADL-DEL": {
-    "fetched_at": "2026-12-27T22:27:15.027Z",
+    "fetched_at": "2026-12-29T02:00:15.152Z",
     "offers": [
       {
         "price": 1034,
@@ -1062,13 +1041,6 @@
         "airline": "CZ",
         "departure_at": "2027-03-01T11:30:00+10:30",
         "return_at": "2027-03-04T21:40:00+05:30",
-        "transfers": 1
-      },
-      {
-        "price": 1204,
-        "airline": "SQ",
-        "departure_at": "2027-11-01T18:35:00+10:30",
-        "return_at": "2027-11-04T21:50:00+05:30",
         "transfers": 1
       },
       {
@@ -1121,7 +1093,7 @@
     ]
   },
   "DEL-BNE": {
-    "fetched_at": "2026-12-27T22:26:49.247Z",
+    "fetched_at": "2026-12-29T01:59:37.090Z",
     "offers": [
       {
         "price": 1627,
@@ -1150,18 +1122,11 @@
         "departure_at": "2027-01-17T22:45:00+05:30",
         "return_at": "2027-01-25T12:15:00+10:00",
         "transfers": 2
-      },
-      {
-        "price": 1974,
-        "airline": "OD",
-        "departure_at": "2026-12-28T22:05:00+05:30",
-        "return_at": "2027-01-09T07:15:00+10:00",
-        "transfers": 2
       }
     ]
   },
   "BLR-BNE": {
-    "fetched_at": "2026-12-27T22:26:50.956Z",
+    "fetched_at": "2026-12-29T01:59:39.148Z",
     "offers": [
       {
         "price": 1390,
@@ -1173,7 +1138,7 @@
     ]
   },
   "DEL-ADL": {
-    "fetched_at": "2026-12-27T22:27:15.465Z",
+    "fetched_at": "2026-12-29T02:00:15.835Z",
     "offers": [
       {
         "price": 1515,
@@ -1185,19 +1150,19 @@
     ]
   },
   "MEL-MAA": {
-    "fetched_at": "2026-12-27T22:26:24.687Z",
+    "fetched_at": "2026-12-29T01:59:06.482Z",
     "offers": [
       {
-        "price": 828,
-        "airline": "TR",
+        "price": 803,
+        "airline": "SQ",
         "departure_at": "2027-02-03T13:25:00+11:00",
-        "return_at": "2027-03-18T20:50:00+05:30",
+        "return_at": "2027-03-18T23:45:00+05:30",
         "transfers": 1
       }
     ]
   },
   "SYD-ISB": {
-    "fetched_at": "2026-12-27T22:26:47.106Z",
+    "fetched_at": "2026-12-29T01:59:34.220Z",
     "offers": [
       {
         "price": 2327,
@@ -1209,7 +1174,7 @@
     ]
   },
   "BNE-CMB": {
-    "fetched_at": "2026-12-27T22:26:56.828Z",
+    "fetched_at": "2026-12-29T01:59:46.845Z",
     "offers": [
       {
         "price": 1044,
@@ -1345,7 +1310,7 @@
     ]
   },
   "PER-DEL": {
-    "fetched_at": "2026-12-27T22:27:01.993Z",
+    "fetched_at": "2026-12-29T01:59:53.231Z",
     "offers": [
       {
         "price": 970,
@@ -1357,7 +1322,7 @@
     ]
   },
   "KTM-PER": {
-    "fetched_at": "2026-12-27T22:27:11.184Z",
+    "fetched_at": "2026-12-29T02:00:07.862Z",
     "offers": [
       {
         "price": 1318,
@@ -1369,7 +1334,7 @@
     ]
   },
   "ISB-SYD": {
-    "fetched_at": "2026-12-27T22:26:47.564Z",
+    "fetched_at": "2026-12-29T01:59:34.849Z",
     "offers": [
       {
         "price": 2113,
@@ -1381,7 +1346,7 @@
     ]
   },
   "PER-LHE": {
-    "fetched_at": "2026-12-27T22:27:12.455Z",
+    "fetched_at": "2026-12-29T02:00:10.709Z",
     "offers": [
       {
         "price": 1978,
@@ -1393,7 +1358,7 @@
     ]
   },
   "ADL-CMB": {
-    "fetched_at": "2026-12-27T22:27:22.593Z",
+    "fetched_at": "2026-12-29T02:00:29.169Z",
     "offers": [
       {
         "price": 1453,
@@ -1412,7 +1377,7 @@
     ]
   },
   "ADL-KTM": {
-    "fetched_at": "2026-12-27T22:27:23.531Z",
+    "fetched_at": "2026-12-29T02:00:30.641Z",
     "offers": [
       {
         "price": 819,
@@ -1473,8 +1438,15 @@
     ]
   },
   "BLR-MEL": {
-    "fetched_at": "2026-12-27T22:26:23.314Z",
+    "fetched_at": "2026-12-29T01:59:04.907Z",
     "offers": [
+      {
+        "price": 1116,
+        "airline": "IX",
+        "departure_at": "2027-02-05T16:10:00+05:30",
+        "return_at": "2027-03-05T13:25:00+11:00",
+        "transfers": 2
+      },
       {
         "price": 1965,
         "airline": "QP",
@@ -1485,7 +1457,7 @@
     ]
   },
   "KTM-MEL": {
-    "fetched_at": "2026-12-27T22:26:30.428Z",
+    "fetched_at": "2026-12-29T01:59:13.500Z",
     "offers": [
       {
         "price": 1391,
@@ -1497,7 +1469,7 @@
     ]
   },
   "BNE-KTM": {
-    "fetched_at": "2026-12-27T22:26:57.761Z",
+    "fetched_at": "2026-12-29T01:59:47.874Z",
     "offers": [
       {
         "price": 909,
@@ -1516,7 +1488,7 @@
     ]
   },
   "MEL-KHI": {
-    "fetched_at": "2026-12-27T22:26:33.597Z",
+    "fetched_at": "2026-12-29T01:59:17.414Z",
     "offers": [
       {
         "price": 1682,
@@ -1559,18 +1531,11 @@
         "departure_at": "2027-01-31T06:15:00+11:00",
         "return_at": "2027-01-31T22:40:00+05:00",
         "transfers": 1
-      },
-      {
-        "price": 2224,
-        "airline": "UL",
-        "departure_at": "2026-12-28T17:30:00+11:00",
-        "return_at": "2027-02-04T21:10:00+05:00",
-        "transfers": 1
       }
     ]
   },
   "ATQ-SYD": {
-    "fetched_at": "2026-12-27T22:26:43.095Z",
+    "fetched_at": "2026-12-29T01:59:28.897Z",
     "offers": [
       {
         "price": 1514,
@@ -1596,19 +1561,19 @@
     ]
   },
   "LHE-SYD": {
-    "fetched_at": "2026-12-26T22:01:12.018Z",
+    "fetched_at": "2026-12-29T01:59:33.466Z",
     "offers": [
       {
-        "price": 2146,
-        "airline": "CZ",
-        "departure_at": "2026-12-27T20:00:00+05:00",
-        "return_at": "2027-01-03T15:10:00+11:00",
-        "transfers": 1
+        "price": 2365,
+        "airline": "9P",
+        "departure_at": "2027-01-17T15:40:00+05:00",
+        "return_at": "2027-02-28T13:25:00+11:00",
+        "transfers": 2
       }
     ]
   },
   "SYD-KHI": {
-    "fetched_at": "2026-12-27T22:26:48.006Z",
+    "fetched_at": "2026-12-29T01:59:35.489Z",
     "offers": [
       {
         "price": 2317,
@@ -1620,13 +1585,44 @@
     ]
   },
   "SYD-MAA": {
-    "fetched_at": "2026-12-27T22:26:37.872Z",
+    "fetched_at": "2026-12-29T01:59:23.402Z",
     "offers": [
       {
         "price": 1966,
         "airline": "EY",
         "departure_at": "2027-01-01T16:50:00+11:00",
         "return_at": "2027-01-15T02:05:00+05:30",
+        "transfers": 1
+      }
+    ]
+  },
+  "KHI-MEL": {
+    "fetched_at": "2026-12-29T01:59:17.958Z",
+    "offers": [
+      {
+        "price": 1863,
+        "airline": "G9",
+        "departure_at": "2027-01-27T16:45:00+05:00",
+        "return_at": "2027-02-03T18:05:00+11:00",
+        "transfers": 2
+      },
+      {
+        "price": 1900,
+        "airline": "G9",
+        "departure_at": "2027-01-28T10:20:00+05:00",
+        "return_at": "2027-02-04T18:05:00+11:00",
+        "transfers": 3
+      }
+    ]
+  },
+  "BLR-ADL": {
+    "fetched_at": "2026-12-29T02:00:19.050Z",
+    "offers": [
+      {
+        "price": 1292,
+        "airline": "6E",
+        "departure_at": "2027-02-17T00:35:00+05:30",
+        "return_at": "2027-02-24T18:50:00+10:30",
         "transfers": 1
       }
     ]
